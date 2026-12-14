@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.vsix
+.tmp/
+.cha/
+__pycache__/
+*.pyc
+
+# Copied in by the packaging script
+packages/vscode-extension/mcp/
+packages/vscode-extension/knowledge/
+packages/vscode-extension/LICENSE
+
+# MCP registrations hold local paths (written by CHA: Connect an AI assistant)
+.mcp.json
+.vscode/mcp.json

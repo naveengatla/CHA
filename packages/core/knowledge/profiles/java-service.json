@@ -1,0 +1,101 @@
+{
+  "id": "java-service",
+  "title": "Java / JVM service",
+  "stance": "standard",
+  "detect": {
+    "files": [
+      "pom.xml",
+      "build.gradle",
+      "build.gradle.kts"
+    ],
+    "baseImages": [
+      "eclipse-temurin",
+      "maven",
+      "gradle",
+      "openjdk",
+      "amazoncorretto"
+    ],
+    "markers": [
+      "distroless/java"
+    ]
+  },
+  "buildBase": "maven:3.9-eclipse-temurin-{major} (Maven project without mvnw), gradle:8-jdk{major} (Gradle without gradlew), or eclipse-temurin:{major}-jdk with the project's wrapper",
+  "runtimeBases": {
+    "distroless": "gcr.io/distroless/java{major}-debian13:nonroot",
+    "slim": "eclipse-temurin:{major}-jre",
+    "dhi": "dhi.io/eclipse-temurin:{major}"
+  },
+  "distrolessVersions": [
+    "17",
+    "21",
+    "25"
+  ],
+  "versionRule": "major",
+  "alwaysKeep": [
+    "JVM and its lib/",
+    "cacerts",
+    "ca-certificates",
+    "tzdata",
+    "glibc",
+    "zlib",
+    "fonts / fontconfig (when AWT or reporting is used)"
+  ],
+  "knownRemovable": [
+    {
+      "name": "JDK tools (javac, jshell, jmods)",
+      "reason": "a JRE is enough to run",
+      "unsafeWhen": "runtime compilation (JSP, javax.tools) or jcmd/jstack are needed"
+    },
+    {
+      "name": "maven / gradle and their caches",
+      "reason": "build-only"
+    },
+    {
+      "name": "shell",
+      "reason": "distroless has none",
+      "unsafeWhen": "a shell entrypoint expands JAVA_OPTS"
+    },
+    {
+      "name": "source and test classes",
+      "reason": "the jar is enough"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G24",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Stay on the same LTS major; the runtime major must be at least the compiler --release.",
+    "Apps needing fonts, agents or shell scripts go to the slim JRE, not distroless.",
+    "dhi.io/eclipse-temurin runs as nonroot (UID 65532): use USER 65532 (or keep its default user) and COPY --chown=65532:65532. The app must listen above port 1024."
+  ],
+  "defaultVersion": "21",
+  "removablePackages": [
+    {
+      "name": "curl",
+      "reason": "not needed to run a JVM service (knownRemovable: maven / gradle and their caches, source and test classes)",
+      "when": "no-healthcheck-uses"
+    },
+    {
+      "name": "wget",
+      "reason": "not needed to run a JVM service (knownRemovable: maven / gradle and their caches, source and test classes)",
+      "when": "no-healthcheck-uses"
+    },
+    {
+      "name": "git",
+      "reason": "not needed to run a JVM service (knownRemovable: maven / gradle and their caches, source and test classes)"
+    }
+  ]
+}

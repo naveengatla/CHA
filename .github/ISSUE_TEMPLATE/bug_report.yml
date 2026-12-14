@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in CHA does not work as it should
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. **Issues are public:** remove passwords, tokens, private image names and company names first.
+        For a security problem, use the [private form](https://github.com/naveengatla/CHA/security/advisories/new) instead.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Quick harden
+        - Deep harden
+        - Findings in the editor
+        - Sidebar or decisions
+        - AI help
+        - Copilot or Claude Code chat (MCP)
+        - Command line
+        - Install
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a folder with this Dockerfile
+        2. Click Quick harden
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: dockerfile
+    attributes:
+      label: Dockerfile
+      description: The smallest one that shows the problem, without secrets.
+      render: dockerfile
+  - type: textarea
+    id: output
+    attributes:
+      label: Messages or report
+      description: From the CHA output panel, or the relevant part of report.md. Check it for private information.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: CHA 0.3.0, VS Code 1.107, Windows 11, Docker 29
+    validations:
+      required: true

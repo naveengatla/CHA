@@ -1,0 +1,26 @@
+{
+  "name": "@cha/core",
+  "version": "0.3.0",
+  "private": true,
+  "description": "CHA core: understand a container, propose Fast/Thorough hardening changes. No vscode import.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/naveengatla/CHA", "directory": "packages/core" },
+  "engines": { "node": ">=22" },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "pretest": "npm run build",
+    "test": "node --disable-warning=ExperimentalWarning --test \"dist/**/test-*.js\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "typescript": "7.0.2"
+  },
+  "bin": {
+    "cha": "dist/cli.js"
+  },
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0"
+  }
+}

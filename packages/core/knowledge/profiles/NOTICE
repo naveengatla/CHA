@@ -1,0 +1,14 @@
+CHA workload profiles — sources
+
+These profiles use facts (image names, versions, dates, package roles) from the
+sources below. No substantial text is reproduced. Checked 2026-11-29.
+
+- GoogleContainerTools/distroless — Apache License 2.0 — https://github.com/GoogleContainerTools/distroless
+- wolfi-dev/os — Apache License 2.0 — https://github.com/wolfi-dev/os
+- Docker Hardened Images definitions — Apache License 2.0 (per Docker docs) — https://github.com/docker-hardened-images/definitions
+- Docker documentation (build best practices, Dockerfile reference, DHI) — https://docs.docker.com/
+- Chainguard documentation — https://www.chainguard.dev/docs
+- NIST SP 800-190, Application Container Security Guide — US Government work
+- Node.js release schedule, Python devguide, go.dev release policy, Adoptium support — version policies
+- NVIDIA CUDA container documentation — reference only; NVIDIA images are not redistributed
+- CIS Docker Benchmark — ideas paraphrased only; no text copied

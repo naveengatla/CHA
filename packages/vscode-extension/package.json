@@ -1,0 +1,321 @@
+{
+  "name": "cha-vscode",
+  "version": "0.3.0",
+  "description": "VS Code extension for CHA: Quick harden proposes a hardened Dockerfile without building; Deep harden builds, scans, compares and proves it. Registers the CHA MCP server for the workspace.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/naveengatla/CHA",
+    "directory": "packages/vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cha.quickHarden",
+        "title": "CHA: Quick harden (no build)",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "cha.deepHarden",
+        "title": "CHA: Deep harden (build, check, prove)",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "cha.fixAll",
+        "title": "CHA: Accept all recommendations (every Dockerfile)",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "cha.fixFileLines",
+        "title": "CHA: Fix all line issues in this file"
+      },
+      {
+        "command": "cha.applyLineFix",
+        "title": "CHA: Apply line fix"
+      },
+      {
+        "command": "cha.accept",
+        "title": "Accept",
+        "icon": "$(check)"
+      },
+      {
+        "command": "cha.reject",
+        "title": "Reject",
+        "icon": "$(close)"
+      },
+      {
+        "command": "cha.acceptAll",
+        "title": "CHA: Accept all",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "cha.rejectAll",
+        "title": "CHA: Reject all",
+        "icon": "$(close-all)"
+      },
+      {
+        "command": "cha.checkIt",
+        "title": "CHA: Check it (build and test this version)",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "cha.cleanup",
+        "title": "CHA: Clean up"
+      },
+      {
+        "command": "cha.chooseAgent",
+        "title": "CHA: Choose AI agent"
+      },
+      {
+        "command": "cha.chooseModel",
+        "title": "CHA: Choose AI model"
+      },
+      {
+        "command": "cha.setApiKey",
+        "title": "CHA: Set AI API key"
+      },
+      {
+        "command": "cha.connectAssistant",
+        "title": "CHA: Connect an AI assistant (MCP)"
+      },
+      {
+        "command": "cha.disconnectAssistant",
+        "title": "CHA: Disconnect an AI assistant (MCP)"
+      },
+      {
+        "command": "cha.refresh",
+        "title": "CHA: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "cha.openSettings",
+        "title": "CHA: Settings",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "cha.editSetting",
+        "title": "CHA: Change setting"
+      }
+    ],
+    "configuration": {
+      "title": "CHA",
+      "properties": {
+        "cha.quick.inlineDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Quick harden: show CHA findings as squiggles in open Dockerfiles (offline, no network), with one-click line fixes."
+        },
+        "cha.deep.distroless": {
+          "type": "boolean",
+          "default": true,
+          "description": "Deep harden: prefer distroless runtime images when they fit the workload; otherwise slim."
+        },
+        "cha.deep.dhi": {
+          "type": "boolean",
+          "default": false,
+          "description": "Deep harden: also consider Docker Hardened Images (needs docker login dhi.io with a free Docker account)."
+        },
+        "cha.ai.agent": {
+          "type": "string",
+          "scope": "machine",
+          "enum": [
+            "off",
+            "claude-code",
+            "copilot-vscode",
+            "api-key"
+          ],
+          "enumDescriptions": [
+            "No AI help.",
+            "Your own Claude Code CLI (claude), signed in by you. CHA runs it with no tools, in an empty temp folder.",
+            "A Copilot model in VS Code.",
+            "Your own API key (Anthropic, Google or NVIDIA), kept in VS Code secret storage."
+          ],
+          "default": "off",
+          "markdownDescription": "Which AI agent Deep harden asks. [Choose agent and model](command:cha.chooseAgent) also checks that you are signed in. AI help also needs `#cha.ai.allowExternal#`."
+        },
+        "cha.ai.provider": {
+          "type": "string",
+          "enum": [
+            "anthropic",
+            "google",
+            "nvidia"
+          ],
+          "default": "anthropic",
+          "description": "Which provider your API key is for (when the AI agent is api-key)."
+        },
+        "cha.ai.allowExternal": {
+          "type": "boolean",
+          "scope": "machine",
+          "default": false,
+          "description": "Let CHA's AI agent (Deep harden) look up base images, propose up to 3 candidates and repair failed ones; CHA builds and checks each one itself. Sends your Dockerfile, manifest files (package.json, requirements.txt…), Python import lines, build errors and container log lines to the AI provider (env file values masked). Your source files are not sent as files. Build errors and container log lines can show parts of them, or of any file the app prints. Every AI step is logged (Output panel, report, ai.log). Off: CHA is fully rule-based and nothing leaves your machine."
+        },
+        "cha.deep.tryAll": {
+          "type": "boolean",
+          "default": false,
+          "description": "Deep harden: try every candidate and keep the best, instead of the first that works."
+        },
+        "cha.ai.model": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "markdownDescription": "The model of the chosen AI agent. [Pick from a list](command:cha.chooseModel), or type a name: `sonnet`, `opus` or `haiku` for Claude Code; a Copilot model's name; or the API provider's model name. Empty: the agent's default."
+        },
+        "cha.deep.healthPath": {
+          "type": "string",
+          "default": "",
+          "description": "Health check path Deep harden calls on the original and each candidate (e.g. /healthz). Pre-filled when Deep harden asks."
+        },
+        "cha.cleanup.keep": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Images CHA never removes when it cleans up (e.g. cha-candidate:my-tag). CHA also keeps accepted images, the latest run's image, and every image it did not make."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cha",
+          "title": "CHA",
+          "icon": "media/cha.svg"
+        }
+      ]
+    },
+    "views": {
+      "cha": [
+        {
+          "id": "cha.dockerfiles",
+          "name": "Dockerfiles"
+        },
+        {
+          "id": "cha.assistants",
+          "name": "Use CHA in your AI chat"
+        },
+        {
+          "id": "cha.settings",
+          "name": "Settings"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "cha.dockerfiles",
+        "contents": "No Dockerfile found in this folder.\n[Open Folder](command:vscode.openFolder)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "cha.refresh",
+          "when": "view == cha.dockerfiles",
+          "group": "navigation@1"
+        },
+        {
+          "command": "cha.fixAll",
+          "when": "view == cha.dockerfiles",
+          "group": "navigation@0"
+        },
+        {
+          "command": "cha.openSettings",
+          "when": "view == cha.dockerfiles || view == cha.settings",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "cha.quickHarden",
+          "when": "view == cha.dockerfiles && viewItem == dockerfile",
+          "group": "inline@1"
+        },
+        {
+          "command": "cha.deepHarden",
+          "when": "view == cha.dockerfiles && viewItem == dockerfile",
+          "group": "inline@2"
+        },
+        {
+          "command": "cha.accept",
+          "when": "view == cha.dockerfiles && viewItem =~ /can-accept/",
+          "group": "inline@1"
+        },
+        {
+          "command": "cha.reject",
+          "when": "view == cha.dockerfiles && viewItem =~ /can-reject/",
+          "group": "inline@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "cha.acceptAll",
+          "when": "resourceScheme == cha-proposed",
+          "group": "navigation@1"
+        },
+        {
+          "command": "cha.rejectAll",
+          "when": "resourceScheme == cha-proposed",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "cha.accept",
+          "when": "false"
+        },
+        {
+          "command": "cha.reject",
+          "when": "false"
+        },
+        {
+          "command": "cha.acceptAll",
+          "when": "resourceScheme == cha-proposed"
+        },
+        {
+          "command": "cha.rejectAll",
+          "when": "resourceScheme == cha-proposed"
+        },
+        {
+          "command": "cha.checkIt",
+          "when": "false"
+        },
+        {
+          "command": "cha.editSetting",
+          "when": "false"
+        },
+        {
+          "command": "cha.applyLineFix",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "pretest": "npm run build",
+    "test": "node --disable-warning=ExperimentalWarning --test dist/test-*.js",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.3",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@cha/core": "0.3.0"
+  },
+  "displayName": "CHA — Container Hardening Advisor",
+  "publisher": "cha-local",
+  "categories": [
+    "Other"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "go-static",
+  "title": "Go / static binary",
+  "stance": "aggressive",
+  "detect": {
+    "files": [
+      "go.mod"
+    ],
+    "baseImages": [
+      "golang"
+    ],
+    "markers": [
+      "chainguard/go",
+      "distroless/static"
+    ]
+  },
+  "buildBase": "golang:1-trixie (the newest Go 1.x; go.mod asks for at least {minor})",
+  "runtimeBases": {
+    "distroless": "gcr.io/distroless/static-debian13:nonroot",
+    "slim": "debian:trixie-slim"
+  },
+  "versionRule": "minor",
+  "alwaysKeep": [
+    "ca-certificates",
+    "tzdata",
+    "/etc/passwd (nonroot entry)",
+    "/tmp",
+    "glibc (only when cgo is used)"
+  ],
+  "knownRemovable": [
+    {
+      "name": "go toolchain",
+      "reason": "build-only",
+      "unsafeWhen": "the binary runs `go` at runtime"
+    },
+    {
+      "name": "source tree",
+      "reason": "the binary is self-contained",
+      "unsafeWhen": "the app reads templates or migrations from disk"
+    },
+    {
+      "name": "git",
+      "reason": "only needed to fetch modules",
+      "unsafeWhen": "the app runs git at runtime"
+    },
+    {
+      "name": "shell",
+      "reason": "a static binary does not need one",
+      "unsafeWhen": "the app execs sh or uses a shell entrypoint"
+    },
+    {
+      "name": "module cache",
+      "reason": "build cache"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Docker Hardened Images (needs docker login dhi.io): run the binary on dhi.io/static, Debian 13 variant (dhi.io/static with glibc for cgo); take the tag from the DHI catalog.",
+    "CGO_ENABLED=1 or `import \"C\"` means cgo: use gcr.io/distroless/base-debian13:nonroot instead of static.",
+    "The go line in go.mod is a minimum, not a pin: a newer golang build image compiles it fine. Building with the newest Go also removes standard-library CVEs from the binary, which an old toolchain bakes in."
+  ]
+}

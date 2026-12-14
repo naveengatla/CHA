@@ -1,0 +1,51 @@
+{
+  "id": "rust",
+  "title": "Rust binary",
+  "stance": "aggressive",
+  "detect": {
+    "files": [
+      "Cargo.toml"
+    ],
+    "baseImages": [
+      "rust"
+    ]
+  },
+  "buildBase": "rust:1-trixie",
+  "runtimeBases": {
+    "slim": "debian:trixie-slim"
+  },
+  "versionRule": "minor",
+  "alwaysKeep": [
+    "ca-certificates",
+    "glibc and libgcc (match the build stage's Debian)",
+    "libssl when the openssl crate is used (not with rustls)"
+  ],
+  "knownRemovable": [
+    {
+      "name": "Rust toolchain, cargo registry and target/ build cache",
+      "reason": "build-only: the release binary is enough to run"
+    },
+    {
+      "name": "source tree",
+      "reason": "the binary is self-contained",
+      "unsafeWhen": "the app reads templates or migrations from disk"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "The binary is named by [[bin]] name in Cargo.toml, else [package] name; a workspace without one is not split.",
+    "rust:*-alpine builds are musl: their binary must run on Alpine or a static image, never on Debian."
+  ]
+}

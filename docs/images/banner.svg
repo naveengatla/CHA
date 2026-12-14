@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" role="img" aria-labelledby="t d" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <title id="t">CHA, Container Hardening Advisor</title>
+  <desc id="d">A large container image of 1629 MB with 172 critical and high vulnerabilities, running as root, becomes a small one of 212 MB with 4, running as a normal user.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1524"/><stop offset="1" stop-color="#12304a"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+  </defs>
+  <rect width="1280" height="500" rx="20" fill="url(#bg)"/>
+
+  <g transform="translate(72 92)">
+    <path d="M44 0 88 16v34c0 30-19 49-44 60C19 99 0 80 0 50V16Z" fill="url(#sh)"/>
+    <path d="M22 54l15 15 30-32" fill="none" stroke="#0b1524" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="112" y="82" font-size="92" font-weight="700" fill="#f8fafc" letter-spacing="2">CHA</text>
+  </g>
+  <g transform="translate(72 0)">
+    <text y="258" font-size="32" font-weight="600" fill="#5eead4">Container Hardening Advisor</text>
+    <text y="312" font-size="25" fill="#dbe7f3">Smaller, safer Dockerfiles in VS Code.</text>
+    <text y="346" font-size="25" fill="#dbe7f3">Built, run and scanned before you accept.</text>
+    <text y="412" font-size="19" fill="#9fb3c8">Open source  ·  MIT  ·  AI is optional and off by default</text>
+  </g>
+
+  <g transform="translate(690 78)">
+    <text x="105" y="0" text-anchor="middle" font-size="19" font-weight="600" fill="#fca5a5">BEFORE</text>
+    <rect y="18" width="210" height="250" rx="12" fill="#3b1d27" stroke="#f87171" stroke-width="2"/>
+    <g font-size="17" fill="#fecaca" text-anchor="middle">
+      <rect x="14" y="32" width="182" height="38" rx="6" fill="#5b2530"/><text x="105" y="57">compilers</text>
+      <rect x="14" y="78" width="182" height="38" rx="6" fill="#5b2530"/><text x="105" y="103">shell and tools</text>
+      <rect x="14" y="124" width="182" height="38" rx="6" fill="#5b2530"/><text x="105" y="149">package manager</text>
+      <rect x="14" y="170" width="182" height="38" rx="6" fill="#5b2530"/><text x="105" y="195">old OS packages</text>
+    </g>
+    <rect x="14" y="216" width="182" height="38" rx="6" fill="#14b8a6"/><text x="105" y="241" text-anchor="middle" font-size="17" font-weight="600" fill="#06231f">your app</text>
+    <text x="105" y="306" text-anchor="middle" font-size="31" font-weight="700" fill="#f8fafc">1629 MB</text>
+    <text x="105" y="336" text-anchor="middle" font-size="18" fill="#fca5a5">172 critical + high</text>
+    <text x="105" y="361" text-anchor="middle" font-size="18" fill="#fca5a5">runs as root</text>
+  </g>
+
+  <path d="M925 262h56m-18-16 20 16-20 16" fill="none" stroke="#5eead4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(1006 78)">
+    <text x="100" y="152" text-anchor="middle" font-size="19" font-weight="600" fill="#5eead4">AFTER</text>
+    <rect y="170" width="200" height="98" rx="12" fill="#0f3b3d" stroke="#2dd4bf" stroke-width="2"/>
+    <rect x="12" y="182" width="176" height="32" rx="6" fill="#1b5557"/><text x="100" y="204" text-anchor="middle" font-size="16" fill="#ccfbf1">only what it needs</text>
+    <rect x="12" y="222" width="176" height="34" rx="6" fill="#14b8a6"/><text x="100" y="245" text-anchor="middle" font-size="17" font-weight="600" fill="#06231f">your app</text>
+    <text x="100" y="306" text-anchor="middle" font-size="31" font-weight="700" fill="#f8fafc">212 MB</text>
+    <text x="100" y="336" text-anchor="middle" font-size="18" fill="#99f6e4">4 critical + high</text>
+    <text x="100" y="361" text-anchor="middle" font-size="18" fill="#99f6e4">runs as a normal user</text>
+  </g>
+  <text x="948" y="472" text-anchor="middle" font-size="15" fill="#9fb3c8">Measured on samples/node-web, 2026-12-13</text>
+</svg>

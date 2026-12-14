@@ -1,0 +1,67 @@
+{
+  "id": "dotnet-worker",
+  "title": ".NET worker / console app",
+  "stance": "standard",
+  "detect": {
+    "files": [
+      "*.csproj",
+      "*.fsproj"
+    ],
+    "markers": [
+      "microsoft.net.sdk.worker",
+      "sdk=\"microsoft.net.sdk\"",
+      "mcr.microsoft.com/dotnet/runtime:"
+    ],
+    "excludeMarkers": [
+      "microsoft.net.sdk.web",
+      "microsoft.aspnetcore.app"
+    ]
+  },
+  "buildBase": "mcr.microsoft.com/dotnet/sdk:{major}.0",
+  "runtimeBases": {
+    "slim": "mcr.microsoft.com/dotnet/runtime:{major}.0"
+  },
+  "defaultVersion": "10",
+  "versionRule": "minor",
+  "alwaysKeep": [
+    "the .NET runtime matching TargetFramework",
+    "ICU and tzdata when the app needs culture or time-zone data",
+    "ca-certificates"
+  ],
+  "knownRemovable": [
+    {
+      "name": ".NET SDK, NuGet packages cache and sources",
+      "reason": "build-only: dotnet publish output is enough to run"
+    },
+    {
+      "name": "ASP.NET Core shared framework",
+      "reason": "a worker or console app does not serve HTTP",
+      "unsafeWhen": "the project references Microsoft.AspNetCore.App"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Since .NET 8 the images include a non-root user app (UID 1654, $APP_UID): use USER $APP_UID.",
+    "Build with dotnet publish -c Release -o <dir> in the SDK stage and copy that folder into the runtime stage."
+  ],
+  "endOfLife": {
+    "6": "2024-11-12",
+    "7": "2024-05-14",
+    "8": "2026-11-10",
+    "9": "2026-11-10"
+  }
+}

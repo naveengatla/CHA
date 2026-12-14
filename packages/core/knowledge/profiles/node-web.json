@@ -1,0 +1,119 @@
+{
+  "id": "node-web",
+  "title": "Node.js web app",
+  "stance": "standard",
+  "detect": {
+    "files": [
+      "package.json",
+      "package-lock.json"
+    ],
+    "baseImages": [
+      "node"
+    ],
+    "markers": [
+      "distroless/nodejs",
+      "chainguard/node",
+      "dhi.io/node"
+    ]
+  },
+  "buildBase": "node:{major}-trixie-slim",
+  "runtimeBases": {
+    "distroless": "gcr.io/distroless/nodejs{major}-debian13:nonroot",
+    "slim": "node:{major}-trixie-slim",
+    "alpine": "node:{major}-alpine",
+    "dhi": "dhi.io/node:{major}"
+  },
+  "distrolessVersions": [
+    "22",
+    "24",
+    "26"
+  ],
+  "versionRule": "major",
+  "alwaysKeep": [
+    "node binary",
+    "libstdc++ / libgcc",
+    "glibc or musl (match the build stage)",
+    "ca-certificates",
+    "tzdata",
+    "production node_modules"
+  ],
+  "knownRemovable": [
+    {
+      "name": "npm / yarn / pnpm / corepack",
+      "reason": "install-only",
+      "unsafeWhen": "CMD uses `npm start` or `yarn start`"
+    },
+    {
+      "name": "devDependencies",
+      "reason": "build/test-only",
+      "unsafeWhen": "the app requires a package listed as a dev dependency"
+    },
+    {
+      "name": "node-gyp, python3, make, g++",
+      "reason": "only needed to build native addons",
+      "unsafeWhen": "addons are built at runtime or in a postinstall step of the final stage"
+    },
+    {
+      "name": "npm cache",
+      "reason": "cache"
+    },
+    {
+      "name": "TypeScript sources, tests, .git",
+      "reason": "compiled output is enough",
+      "unsafeWhen": "ts-node is used or the app reads files from src/ at runtime"
+    },
+    {
+      "name": "shell",
+      "reason": "distroless has none",
+      "unsafeWhen": "shell entrypoint or child_process.exec"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G24",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Distroless needs CMD to be the script, e.g. CMD [\"server.js\"] — the image's entrypoint is already node."
+  ],
+  "defaultVersion": "24",
+  "endOfLife": {
+    "18": "2025-04-30",
+    "20": "2026-04-30"
+  },
+  "removablePackages": [
+    {
+      "name": "curl",
+      "reason": "not needed to run a Node app; build-only or fetch tooling (knownRemovable: node-gyp, python3, make, g++ and TypeScript sources, tests, .git)",
+      "when": "no-healthcheck-uses"
+    },
+    {
+      "name": "wget",
+      "reason": "not needed to run a Node app; build-only or fetch tooling (knownRemovable: node-gyp, python3, make, g++ and TypeScript sources, tests, .git)",
+      "when": "no-healthcheck-uses"
+    },
+    {
+      "name": "git",
+      "reason": "not needed to run a Node app; build-only or fetch tooling (knownRemovable: node-gyp, python3, make, g++ and TypeScript sources, tests, .git)"
+    },
+    {
+      "name": "gnupg",
+      "reason": "not needed to run a Node app; build-only or fetch tooling (knownRemovable: node-gyp, python3, make, g++ and TypeScript sources, tests, .git)"
+    },
+    {
+      "name": "dirmngr",
+      "reason": "not needed to run a Node app; build-only or fetch tooling (knownRemovable: node-gyp, python3, make, g++ and TypeScript sources, tests, .git)"
+    }
+  ]
+}

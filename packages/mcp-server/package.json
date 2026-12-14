@@ -1,0 +1,19 @@
+{
+  "name": "@cha/mcp-server",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Stdio MCP server exposing CHA core operations as tools (hand-rolled stdio JSON-RPC, no SDK).",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/naveengatla/CHA", "directory": "packages/mcp-server" },
+  "engines": { "node": ">=22" },
+  "bin": {
+    "cha-mcp-server": "bin/cha-mcp-server.cjs"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test \"src/test-*.cjs\"",
+    "test:native": "node test-native-handshake.cjs"
+  },
+  "dependencies": {
+    "@cha/core": "0.3.0"
+  }
+}

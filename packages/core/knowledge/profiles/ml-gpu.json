@@ -1,0 +1,88 @@
+{
+  "id": "ml-gpu",
+  "title": "ML / GPU image",
+  "stance": "patch-and-harden-only",
+  "detect": {
+    "files": [
+      "environment.yml"
+    ],
+    "baseImages": [
+      "cuda",
+      "pytorch",
+      "tensorflow"
+    ],
+    "markers": [
+      "kubeflownotebookswg/",
+      "kubeflow/notebook-servers",
+      "nvidia/cuda",
+      "nvcr.io/",
+      "pytorch/pytorch",
+      "torch",
+      "tensorflow",
+      "jaxlib",
+      "cupy",
+      "nvidia-",
+      "cuda_version",
+      "nvidia_visible_devices"
+    ]
+  },
+  "runtimeBases": {
+    "slim": "same framework image family, -runtime variant instead of -devel",
+    "dhiMl": {
+      "pytorch": "dhi.io/pytorch:{framework}-cuda{cuda}-cudnn9-debian13",
+      "cuda": "dhi.io/nvidia-cuda:{cuda}-cudnn"
+    }
+  },
+  "versionRule": "minor",
+  "alwaysKeep": [
+    "libcudart (GPU images)",
+    "cuBLAS / cuFFT / cuRAND / cuSOLVER / cuSPARSE (GPU images)",
+    "NCCL (GPU images)",
+    "cuDNN (GPU images)",
+    "TensorRT (if present) (GPU images)",
+    "libstdc++",
+    "glibc",
+    "python interpreter matching installed wheels",
+    "ca-certificates"
+  ],
+  "knownRemovable": [
+    {
+      "name": "nvcc, CUDA headers and static libs (devel → runtime image)",
+      "reason": "compile-only",
+      "unsafeWhen": "the app builds JIT extensions or torch.compile needs a compiler"
+    },
+    {
+      "name": "gcc / cmake",
+      "reason": "compile-only",
+      "unsafeWhen": "the app builds JIT extensions or torch.compile needs a compiler"
+    },
+    {
+      "name": "pip / conda caches",
+      "reason": "cache"
+    },
+    {
+      "name": "jupyter",
+      "reason": "development-only",
+      "unsafeWhen": "the image is a notebook image"
+    }
+  ],
+  "hardening": [
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G23",
+    "G24",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Keep the framework image family; no distroless swap. Only patch updates within the same CUDA x.y and framework version.",
+    "CPU-only app on a python:X image (no CUDA): install in python:X, then copy site-packages into python:X-slim with the same Python. Same family, far smaller, no framework change.",
+    "Kubeflow notebook images run as jovyan (UID 1000): switch back to it after any USER root step.",
+    "Docker Hardened PyTorch (GPU only, tags carry cudaX.Y-cudnn9) and nvidia-cuda images exist on dhi.io; use -dev images for build stages and keep the app's framework and CUDA versions."
+  ]
+}

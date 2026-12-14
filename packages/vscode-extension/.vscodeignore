@@ -1,0 +1,8 @@
+**
+!dist/extension.js
+!mcp/**
+!knowledge/**
+!package.json
+!README.md
+!LICENSE
+!media/**

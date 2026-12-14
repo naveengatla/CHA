@@ -1,0 +1,41 @@
+{
+  "id": "static-site",
+  "title": "Static site on nginx",
+  "stance": "standard",
+  "detect": {
+    "baseImages": [
+      "nginx"
+    ]
+  },
+  "runtimeBases": {
+    "slim": "nginx/nginx-unprivileged:{major}"
+  },
+  "versionRule": "major",
+  "alwaysKeep": [
+    "nginx and its modules",
+    "the site files in /usr/share/nginx/html",
+    "ca-certificates"
+  ],
+  "knownRemovable": [
+    {
+      "name": "node / npm and the site's sources",
+      "reason": "only the built files are served"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "nginx/nginx-unprivileged runs as a non-root user and listens on 8080 instead of 80 (the old nginxinc/ repository is unmaintained).",
+    "A custom nginx.conf with listen 80 or a user directive breaks on the unprivileged image: move it to listen 8080, drop user, and keep pid and temp paths under /tmp."
+  ]
+}

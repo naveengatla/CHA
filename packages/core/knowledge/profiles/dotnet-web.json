@@ -1,0 +1,87 @@
+{
+  "id": "dotnet-web",
+  "title": ".NET / ASP.NET Core service",
+  "stance": "standard",
+  "detect": {
+    "files": [
+      "*.csproj",
+      "*.fsproj",
+      "global.json"
+    ],
+    "baseImages": [
+      "aspnet"
+    ],
+    "markers": [
+      "mcr.microsoft.com/dotnet/",
+      "microsoft.net.sdk"
+    ],
+    "excludeMarkers": [
+      "microsoft.net.sdk.worker",
+      "sdk=\"microsoft.net.sdk\"",
+      "mcr.microsoft.com/dotnet/runtime:"
+    ]
+  },
+  "buildBase": "mcr.microsoft.com/dotnet/sdk:{major}.0",
+  "runtimeBases": {
+    "distroless": "mcr.microsoft.com/dotnet/aspnet:{major}.0-noble-chiseled",
+    "slim": "mcr.microsoft.com/dotnet/aspnet:{major}.0",
+    "dhi": "dhi.io/aspnetcore:{major}"
+  },
+  "distrolessVersions": [
+    "8",
+    "9",
+    "10"
+  ],
+  "defaultVersion": "10",
+  "versionRule": "minor",
+  "alwaysKeep": [
+    "the .NET runtime and ASP.NET Core shared framework matching TargetFramework",
+    "ICU and tzdata when the app needs culture or time-zone data (use the -noble-chiseled-extra image)",
+    "ca-certificates",
+    "libssl"
+  ],
+  "knownRemovable": [
+    {
+      "name": ".NET SDK, NuGet packages cache and sources",
+      "reason": "build-only: dotnet publish output is enough to run"
+    },
+    {
+      "name": "shell and package manager",
+      "reason": "chiseled images have neither",
+      "unsafeWhen": "an entrypoint script or HEALTHCHECK runs a shell command"
+    },
+    {
+      "name": "curl / wget",
+      "reason": "only needed at build time",
+      "unsafeWhen": "HEALTHCHECK or the app calls them"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G24",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Since .NET 8 the images listen on port 8080 (ASPNETCORE_HTTP_PORTS) and include a non-root user app (UID 1654, $APP_UID): use USER $APP_UID and port 8080 instead of port 80 as root.",
+    "Chiseled images are Microsoft's distroless: no shell, no package manager, and they already run as the app user. Use -noble-chiseled-extra when the app needs ICU or time zones.",
+    "Build with dotnet publish -c Release -o /app /p:UseAppHost=false in the SDK stage and copy /app into the runtime stage.",
+    "dhi.io/aspnetcore runs as nonroot (UID 65532), not $APP_UID: on it use USER 65532 (or keep its default user) and COPY --chown=65532:65532. The app must listen above port 1024."
+  ],
+  "endOfLife": {
+    "6": "2024-11-12",
+    "7": "2024-05-14",
+    "8": "2026-11-10",
+    "9": "2026-11-10"
+  }
+}

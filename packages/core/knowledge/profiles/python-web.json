@@ -1,0 +1,129 @@
+{
+  "id": "python-web",
+  "title": "Python web app",
+  "stance": "standard",
+  "detect": {
+    "files": [
+      "requirements.txt",
+      "pyproject.toml",
+      "Pipfile",
+      "setup.py"
+    ],
+    "baseImages": [
+      "python"
+    ],
+    "markers": [
+      "distroless/python3",
+      "chainguard/python",
+      "dhi.io/python",
+      "gunicorn",
+      "uvicorn",
+      "django",
+      "flask",
+      "fastapi"
+    ]
+  },
+  "buildBase": "python:{minor}-slim-trixie",
+  "runtimeBases": {
+    "distroless": "gcr.io/distroless/python3-debian13:nonroot",
+    "slim": "python:{minor}-slim",
+    "alpine": "python:{minor}-alpine",
+    "dhi": "dhi.io/python:{minor}"
+  },
+  "distrolessVersions": [
+    "3.13"
+  ],
+  "versionRule": "minor",
+  "alwaysKeep": [
+    "python interpreter, stdlib and lib-dynload",
+    "glibc or musl matching the wheels",
+    "libssl",
+    "libffi / zlib",
+    "ca-certificates",
+    "tzdata",
+    "shared libraries required by installed wheels"
+  ],
+  "knownRemovable": [
+    {
+      "name": "pip / setuptools / wheel / uv",
+      "reason": "install-only",
+      "unsafeWhen": "the app runs pip or imports pkg_resources at runtime"
+    },
+    {
+      "name": "gcc / build-essential / *-dev packages",
+      "reason": "only needed to build sdists",
+      "unsafeWhen": "the app compiles at runtime (e.g. cffi API mode)"
+    },
+    {
+      "name": "pip cache",
+      "reason": "cache"
+    },
+    {
+      "name": "curl / wget / git",
+      "reason": "only needed at fetch time",
+      "unsafeWhen": "HEALTHCHECK or the app downloads with them"
+    },
+    {
+      "name": "shell",
+      "reason": "distroless has none",
+      "unsafeWhen": "shell launcher scripts or subprocess with shell=True"
+    }
+  ],
+  "hardening": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "G9",
+    "G12",
+    "G13",
+    "G23",
+    "G24",
+    "G25",
+    "G26"
+  ],
+  "notes": [
+    "Distroless python3-debian13 ships Python 3.13 at /usr/bin/python: the build stage must be 3.13 too, or compiled packages will not load.",
+    "Only patch versions are bumped automatically: a new Python minor can break compiled extensions."
+  ],
+  "defaultVersion": "3.13",
+  "endOfLife": {
+    "3.8": "2024-10-07",
+    "3.9": "2025-10-31"
+  },
+  "removablePackages": [
+    {
+      "name": "curl",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)",
+      "when": "no-healthcheck-uses"
+    },
+    {
+      "name": "wget",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)",
+      "when": "no-healthcheck-uses"
+    },
+    {
+      "name": "git",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)"
+    },
+    {
+      "name": "gcc",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)"
+    },
+    {
+      "name": "g++",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)"
+    },
+    {
+      "name": "make",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)"
+    },
+    {
+      "name": "libc6-dev",
+      "reason": "not needed to run a Python app (knownRemovable: curl / wget / git; gcc / build-essential / *-dev packages)"
+    }
+  ]
+}
