@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Must match engines.vscode (the oldest VS Code CHA supports), so it is updated by hand.
+      - dependency-name: "@types/vscode"
     groups:
       npm:
         patterns: ["*"]

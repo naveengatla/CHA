@@ -304,7 +304,7 @@
     "package": "node scripts/package.cjs"
   },
   "devDependencies": {
-    "@types/node": "26.6.3",
+    "@types/node": "26.6.12",
     "@types/vscode": "1.90.0",
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2",
