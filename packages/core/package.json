@@ -13,7 +13,7 @@
     "test": "node --disable-warning=ExperimentalWarning --test \"dist/**/test-*.js\""
   },
   "devDependencies": {
-    "@types/node": "26.6.3",
+    "@types/node": "26.6.12",
     "typescript": "7.0.2"
   },
   "bin": {
@@ -21,6 +21,6 @@
   },
   "types": "dist/index.d.ts",
   "dependencies": {
-    "@anthropic-ai/sdk": "1.14.0"
+    "@anthropic-ai/sdk": "1.21.0"
   }
 }
