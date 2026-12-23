@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/naveengatla/CHA",
+    "url": "https://github.com/naveengatla/container-hardening-advisor",
     "directory": "packages/vscode-extension"
   },
   "engines": {

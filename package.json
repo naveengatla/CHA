@@ -4,7 +4,7 @@
   "private": true,
   "description": "Container Hardening Advisor: understand a container and propose a smaller, patched, hardened Dockerfile.",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/naveengatla/CHA" },
+  "repository": { "type": "git", "url": "https://github.com/naveengatla/container-hardening-advisor" },
   "workspaces": ["packages/*"],
   "scripts": {
     "test": "npm test --workspaces --if-present",

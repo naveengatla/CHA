@@ -59,4 +59,4 @@ Start a new chat after connecting. In Claude Code, approve the `cha` server when
 - A .NET Dockerfile that only uses the SDK image is not split into two stages, and the message wrongly says that the workload was not recognised.
 - Copilot's command line tool cannot be used as Deep harden's AI. Copilot in VS Code can.
 
-Something else? [Open a bug report](https://github.com/naveengatla/CHA/issues/new?template=bug_report.yml) or [ask in Discussions](https://github.com/naveengatla/CHA/discussions).
+Something else? [Open a bug report](https://github.com/naveengatla/container-hardening-advisor/issues/new?template=bug_report.yml) or [ask in Discussions](https://github.com/naveengatla/container-hardening-advisor/discussions).

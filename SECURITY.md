@@ -4,7 +4,7 @@
 
 Please **do not open a public issue**. Use GitHub's private form instead:
 
-**[Report a vulnerability](https://github.com/naveengatla/CHA/security/advisories/new)**
+**[Report a vulnerability](https://github.com/naveengatla/container-hardening-advisor/security/advisories/new)**
 
 Only you and the maintainer can see it. Please include:
 
@@ -42,4 +42,4 @@ These are not CHA vulnerabilities:
 
 - **A Dockerfile you chose to build runs its own `RUN` commands.** That is how `docker build` works. See the [security model](docs/security-model.md#building-is-running).
 - **Vulnerabilities in your image or base image.** Report those to whoever maintains them.
-- **A scanner result you disagree with.** That is a normal [bug report](https://github.com/naveengatla/CHA/issues/new?template=bug_report.yml).
+- **A scanner result you disagree with.** That is a normal [bug report](https://github.com/naveengatla/container-hardening-advisor/issues/new?template=bug_report.yml).

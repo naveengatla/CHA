@@ -18,15 +18,15 @@ CHA is not on the VS Code Marketplace yet.
 
 ### From a release
 
-1. Download `cha.vsix` from the [latest release](https://github.com/naveengatla/CHA/releases/latest).
+1. Download `cha.vsix` from the [latest release](https://github.com/naveengatla/container-hardening-advisor/releases/latest).
 2. Run `code --install-extension cha.vsix`, or in VS Code open **Extensions**, the **…** menu, then **Install from VSIX…**.
 3. Run **Developer: Reload Window** from the Command Palette.
 
 ### From source
 
 ```bash
-git clone https://github.com/naveengatla/CHA.git
-cd CHA
+git clone https://github.com/naveengatla/container-hardening-advisor.git
+cd container-hardening-advisor
 npm ci
 npm run build
 npm run package -w cha-vscode

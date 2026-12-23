@@ -14,7 +14,7 @@ CHA puts those steps in the editor. It proposes the change, tests it when you as
 
 ## How it compares
 
-These are good tools that solve different parts of the problem. Facts checked on 2026-12-13; please [open an issue](https://github.com/naveengatla/CHA/issues) if something is wrong or out of date.
+These are good tools that solve different parts of the problem. Facts checked on 2026-12-13; please [open an issue](https://github.com/naveengatla/container-hardening-advisor/issues) if something is wrong or out of date.
 
 | Tool | What it does | Compared with CHA |
 |---|---|---|
