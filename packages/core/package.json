@@ -4,7 +4,7 @@
   "private": true,
   "description": "CHA core: understand a container, propose Fast/Thorough hardening changes. No vscode import.",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/naveengatla/CHA", "directory": "packages/core" },
+  "repository": { "type": "git", "url": "https://github.com/naveengatla/container-hardening-advisor", "directory": "packages/core" },
   "engines": { "node": ">=22" },
   "main": "dist/index.js",
   "scripts": {

@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thank you for taking the time. **Issues are public:** remove passwords, tokens, private image names and company names first.
-        For a security problem, use the [private form](https://github.com/naveengatla/CHA/security/advisories/new) instead.
+        For a security problem, use the [private form](https://github.com/naveengatla/container-hardening-advisor/security/advisories/new) instead.
   - type: dropdown
     id: where
     attributes:

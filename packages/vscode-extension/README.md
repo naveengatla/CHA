@@ -1,4 +1,4 @@
-# CHA: Container Hardening Advisor
+# Container Hardening Advisor (CHA)
 
 CHA makes your container images smaller and safer. It reads your Dockerfile, writes a better one, and can build it, run it next to your original and scan both before you decide. You see a diff and click Accept or Reject.
 
@@ -33,9 +33,9 @@ CHA makes your container images smaller and safer. It reads your Dockerfile, wri
 
 ## More
 
-- [User guide](https://github.com/naveengatla/CHA/blob/main/docs/user-guide.md)
-- [Security model](https://github.com/naveengatla/CHA/blob/main/docs/security-model.md)
-- [FAQ and troubleshooting](https://github.com/naveengatla/CHA/blob/main/docs/faq.md)
-- [Report a bug](https://github.com/naveengatla/CHA/issues/new/choose)
+- [User guide](https://github.com/naveengatla/container-hardening-advisor/blob/main/docs/user-guide.md)
+- [Security model](https://github.com/naveengatla/container-hardening-advisor/blob/main/docs/security-model.md)
+- [FAQ and troubleshooting](https://github.com/naveengatla/container-hardening-advisor/blob/main/docs/faq.md)
+- [Report a bug](https://github.com/naveengatla/container-hardening-advisor/issues/new/choose)
 
 MIT licence. CHA is not affiliated with Docker, Microsoft, GitHub or Anthropic.

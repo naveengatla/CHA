@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/naveengatla/CHA/actions/workflows/ci.yml"><img src="https://github.com/naveengatla/CHA/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/naveengatla/container-hardening-advisor/actions/workflows/ci.yml"><img src="https://github.com/naveengatla/container-hardening-advisor/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-14b8a6" alt="MIT licence"></a>
 </p>
 
@@ -17,7 +17,9 @@
   <a href="docs/faq.md">FAQ</a>
 </p>
 
-CHA is a VS Code extension that makes your container images smaller and safer. It reads your Dockerfile, writes a better one, and can **build it, run it next to your original and scan both** before you decide. You see a diff and click Accept or Reject.
+# Container Hardening Advisor (CHA)
+
+Container Hardening Advisor (CHA) is a VS Code extension that makes your container images smaller and safer. It reads your Dockerfile, writes a better one, and can **build it, run it next to your original and scan both** before you decide. You see a diff and click Accept or Reject.
 
 ## The problem
 
@@ -75,7 +77,7 @@ CHA knows Node.js, Python, Go, Java, Rust, .NET, static sites on nginx and ML/GP
 
 You need [VS Code](https://code.visualstudio.com/) 1.90 or newer, and [Docker](https://docs.docker.com/get-started/get-docker/) for Deep harden. CHA is not on the VS Code Marketplace yet.
 
-1. Download `cha.vsix` from the [latest release](https://github.com/naveengatla/CHA/releases/latest).
+1. Download `cha.vsix` from the [latest release](https://github.com/naveengatla/container-hardening-advisor/releases/latest).
 2. Install it:
 
    ```bash
@@ -112,10 +114,10 @@ It works well next to those tools, and some jobs suit them better. The [comparis
 
 | I want to… | Go to |
 |---|---|
-| Report a bug | [Open a bug report](https://github.com/naveengatla/CHA/issues/new?template=bug_report.yml) |
-| Suggest a feature | [Open a suggestion](https://github.com/naveengatla/CHA/issues/new?template=feature_request.yml) |
-| Ask or discuss something | [Discussions](https://github.com/naveengatla/CHA/discussions) |
-| Report a security problem | [Report it privately](https://github.com/naveengatla/CHA/security/advisories/new), never in a public issue. See [SECURITY.md](SECURITY.md) |
+| Report a bug | [Open a bug report](https://github.com/naveengatla/container-hardening-advisor/issues/new?template=bug_report.yml) |
+| Suggest a feature | [Open a suggestion](https://github.com/naveengatla/container-hardening-advisor/issues/new?template=feature_request.yml) |
+| Ask or discuss something | [Discussions](https://github.com/naveengatla/container-hardening-advisor/discussions) |
+| Report a security problem | [Report it privately](https://github.com/naveengatla/container-hardening-advisor/security/advisories/new), never in a public issue. See [SECURITY.md](SECURITY.md) |
 | Contribute code or docs | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 Every change reaches `main` through a pull request that the maintainer reviews and merges. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).

@@ -4,10 +4,10 @@ Thank you for helping. Bug reports, ideas, documentation and code are all welcom
 
 | You want to… | Do this |
 |---|---|
-| Report a bug | [Bug report](https://github.com/naveengatla/CHA/issues/new?template=bug_report.yml) |
-| Suggest something | [Suggestion](https://github.com/naveengatla/CHA/issues/new?template=feature_request.yml) |
-| Ask a question | [Discussions](https://github.com/naveengatla/CHA/discussions) |
-| Report a security problem | [Privately](https://github.com/naveengatla/CHA/security/advisories/new), never in a public issue. See [SECURITY.md](SECURITY.md) |
+| Report a bug | [Bug report](https://github.com/naveengatla/container-hardening-advisor/issues/new?template=bug_report.yml) |
+| Suggest something | [Suggestion](https://github.com/naveengatla/container-hardening-advisor/issues/new?template=feature_request.yml) |
+| Ask a question | [Discussions](https://github.com/naveengatla/container-hardening-advisor/discussions) |
+| Report a security problem | [Privately](https://github.com/naveengatla/container-hardening-advisor/security/advisories/new), never in a public issue. See [SECURITY.md](SECURITY.md) |
 
 ## How a change gets in
 

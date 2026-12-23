@@ -22,6 +22,6 @@ In all project spaces, such as issues, pull requests and discussions, and whenev
 
 ## Reporting
 
-You can report a comment to GitHub from its **…** menu. To reach the maintainer privately, use the [private report form](https://github.com/naveengatla/CHA/security/advisories/new) and start the title with "Conduct". Reports are kept confidential.
+You can report a comment to GitHub from its **…** menu. To reach the maintainer privately, use the [private report form](https://github.com/naveengatla/container-hardening-advisor/security/advisories/new) and start the title with "Conduct". Reports are kept confidential.
 
 The maintainer may edit or remove content, give a warning, or block someone for a time or permanently, depending on what happened.

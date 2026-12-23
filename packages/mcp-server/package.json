@@ -4,7 +4,7 @@
   "private": true,
   "description": "Stdio MCP server exposing CHA core operations as tools (hand-rolled stdio JSON-RPC, no SDK).",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/naveengatla/CHA", "directory": "packages/mcp-server" },
+  "repository": { "type": "git", "url": "https://github.com/naveengatla/container-hardening-advisor", "directory": "packages/mcp-server" },
   "engines": { "node": ">=22" },
   "bin": {
     "cha-mcp-server": "bin/cha-mcp-server.cjs"
